@@ -129,7 +129,7 @@
 }
 
 @media (max-aspect-ratio: 4/5) and (min-width: 769px) and (pointer: fine) {
-  {
+  .main-hero-section {
     grid-template-columns: 100%;
     grid-template-rows: minmax(0, 1fr) auto;
   }
