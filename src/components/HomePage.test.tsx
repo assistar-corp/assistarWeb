@@ -99,6 +99,21 @@ test('a direct /main visit does not introduce a new delay', () => {
   expect(sessionStorage.getItem(introSettings.sessionKey)).toBe('seen');
 });
 
+test('mobile playback uses one video and keeps the controls accessible', () => {
+  window.matchMedia = jest.fn().mockReturnValue({
+    matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn(),
+  });
+  const { container } = renderHome(['/main']);
+  const video = screen.getByLabelText<HTMLVideoElement>('Smart Smith Machine 제품 영상');
+  expect(container.querySelectorAll('video')).toHaveLength(1);
+  expect(video.muted).toBe(true);
+  fireEvent.playing(video);
+  expect(screen.getByRole('button', { name: '일시정지' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: '소리 켜기' }));
+  expect(video.muted).toBe(false);
+  expect(screen.getByRole('link', { name: '사전 계약 신청' })).toHaveAttribute('href', '/contact');
+});
+
 test('reduced motion bypasses the intro animation and deliberate delay', () => {
   window.matchMedia = jest.fn().mockReturnValue({ matches: true, addEventListener: jest.fn(), removeEventListener: jest.fn() });
   renderHome();

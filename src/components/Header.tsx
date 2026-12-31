@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, FC } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { navigation, paths } from '../config/navigation';
+import { mobileLayout, navigation, paths } from '../config/navigation';
 import useBodyScrollLock from '../hooks/useBodyScrollLock';
 import PrefetchLink from './PrefetchLink';
 import koreaFlag from '../assests/images/Flag_of_South_Korea.svg.webp';
@@ -58,7 +58,7 @@ const Header: FC = () => {
       if (isMobileMenuOpen) toggleRef.current?.focus();
     };
     const handleResize = () => {
-      if (window.innerWidth > 768) setMobileMenuOpen(false);
+      if (!window.matchMedia?.(mobileLayout).matches) setMobileMenuOpen(false);
     };
     document.addEventListener('keydown', handleEscape);
     window.addEventListener('resize', handleResize);

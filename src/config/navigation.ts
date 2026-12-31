@@ -1,3 +1,9 @@
+export const mobileLayout = [
+  '(max-width: 768px)',
+  '(max-width: 1024px) and (max-height: 520px)',
+  '(max-width: 1024px) and (pointer: coarse)',
+].join(', ');
+
 export const paths = {
   intro: '/',
   main: '/main',

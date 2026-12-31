@@ -5,12 +5,14 @@ import mainPageLogo from '../assests/images/mainpage_logo.svg';
 import PartnerLogos from './PartnerLogos';
 import { mainContent } from '../data/main';
 import { contactContent } from '../data/contact';
-import { paths } from '../config/navigation';
+import { mobileLayout, paths } from '../config/navigation';
+import useMediaQuery from '../hooks/useMediaQuery';
 import PrefetchLink from './PrefetchLink';
 
 const productVideo = `${process.env.PUBLIC_URL}/assistar-smart-smith.mp4`;
 
 const MainPage: FC = () => {
+  const mobile = useMediaQuery(mobileLayout);
   const videoRef = useRef<HTMLVideoElement>(null);
   const backgroundRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -35,18 +37,31 @@ const MainPage: FC = () => {
     }
   };
 
+  const playBackground = () => {
+    syncBackground();
+    backgroundRef.current?.play().catch(() => {});
+  };
+
   return (
     <div className="main-page-container">
-      <section className="main-hero-section" aria-label="Smart Smith Machine 제품 소개">
-        <video
-          ref={backgroundRef}
-          className="hero-video-background"
-          src={productVideo}
-          aria-hidden="true"
-          muted
-          playsInline
-          loop
-        />
+      <section
+        className={mobile ? 'main-hero-section mobile-hero' : 'main-hero-section'}
+        aria-label="Smart Smith Machine 제품 소개"
+      >
+        {!mobile && (
+          <video
+            ref={backgroundRef}
+            className="hero-video-background"
+            src={productVideo}
+            aria-hidden="true"
+            muted
+            playsInline
+            loop
+            onLoadedMetadata={() => {
+              if (playing) playBackground();
+            }}
+          />
+        )}
         <video
           ref={videoRef}
           className="hero-video"
@@ -58,8 +73,7 @@ const MainPage: FC = () => {
           loop
           onPlaying={() => {
             setPlaying(true);
-            syncBackground();
-            backgroundRef.current?.play().catch(() => {});
+            playBackground();
           }}
           onWaiting={() => backgroundRef.current?.pause()}
           onTimeUpdate={syncBackground}
@@ -83,6 +97,7 @@ const MainPage: FC = () => {
           <div className="main-contact-action">
             <PrefetchLink
               to={paths.contact}
+              onClick={() => window.scrollTo(0, 0)}
               className="main-contact-link"
               aria-label={contactContent.heading}
               aria-describedby="main-contract-period main-contract-note"

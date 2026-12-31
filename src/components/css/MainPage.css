@@ -127,8 +127,8 @@
   text-shadow: 0 2px 8px #000;
 }
 
-@media (max-aspect-ratio: 4/5), (max-width: 768px) and (orientation: portrait) {
-  .main-hero-section {
+@media (max-aspect-ratio: 4/5) and (min-width: 769px) and (pointer: fine) {
+  {
     grid-template-columns: 100%;
     grid-template-rows: minmax(0, 1fr) auto;
   }
@@ -187,4 +187,86 @@
   .main-contact-action {
     margin-top: 12px;
   }
+}
+
+.mobile-hero {
+  grid-template-columns: 100%;
+  grid-template-rows: 100vh auto auto;
+  grid-template-rows: 100dvh auto auto;
+  height: auto;
+  min-height: 0;
+  padding: 0 0 36px;
+  text-align: center;
+}
+
+.mobile-hero .hero-video {
+  grid-area: 1 / 1;
+  object-fit: cover;
+  transform: none;
+}
+
+.mobile-hero .hero-content-wrapper {
+  display: contents;
+}
+
+.mobile-hero .main-page-logo,
+.mobile-hero .hero-video-controls span {
+  display: none;
+}
+
+.mobile-hero .hero-video-controls {
+  grid-area: 1 / 1;
+  z-index: 1;
+  place-self: end;
+  gap: 0;
+  margin-right: max(12px, env(safe-area-inset-right));
+  margin-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.mobile-hero .hero-video-controls button {
+  position: relative;
+  width: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.mobile-hero .hero-video-controls button::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 60%);
+}
+
+.mobile-hero .hero-video-controls svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.mobile-hero .main-text {
+  grid-row: 2;
+  margin: 32px 16px 0;
+  font-size: 15px;
+}
+
+.mobile-hero .main-contact-action {
+  grid-row: 3;
+  justify-self: center;
+  margin: 18px 16px 0;
+  max-width: calc(100% - 32px);
+}
+
+.mobile-hero .main-contact-link {
+  padding: 12px 14px;
+}
+
+.main-header:has(+ .main-page-container .mobile-hero) {
+  background: transparent;
+}
+
+.main-header:has(+ .main-page-container .mobile-hero) .header-logo,
+.main-header:has(+ .main-page-container .mobile-hero) .mobile-menu-toggle {
+  filter: drop-shadow(0 1px 4px #000);
 }
