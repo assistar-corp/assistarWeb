@@ -1,8 +1,8 @@
 import { prepareHomeImages } from './prepareHomeImages';
-import mobileBackground from '../assests/images/main_background_m.webp';
+import mainLogo from '../assests/images/mainpage_logo.svg';
+import headerLogo from '../assests/images/Main_Header_logo.svg';
 
 const OriginalImage = window.Image;
-const originalMatchMedia = window.matchMedia;
 let images: HTMLImageElement[];
 
 beforeEach(() => {
@@ -12,13 +12,14 @@ beforeEach(() => {
     images.push(image);
     return image;
   }) as unknown as typeof Image;
-  window.matchMedia = jest.fn().mockReturnValue({ matches: true });
 });
-afterEach(() => { window.Image = OriginalImage; window.matchMedia = originalMatchMedia; });
+afterEach(() => { window.Image = OriginalImage; });
 
-test('prepares the mobile background and resolves even when one image fails', async () => {
+test('prepares both logos and resolves even when one image fails', async () => {
   const preparation = prepareHomeImages();
-  expect(images[0].src).toContain(mobileBackground);
+  expect(images).toHaveLength(2);
+  expect(images[0].src).toContain(mainLogo);
+  expect(images[1].src).toContain(headerLogo);
   images[0].dispatchEvent(new Event('error'));
   images.slice(1).forEach(image => image.dispatchEvent(new Event('load')));
   await expect(preparation.ready).resolves.toBeUndefined();
