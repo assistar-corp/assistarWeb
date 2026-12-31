@@ -1,0 +1,74 @@
+.contact-page {
+  min-height: 100vh;
+  background: #f9f9f9;
+  color: #333;
+}
+
+.contact-banner {
+  box-sizing: border-box;
+  min-height: 340px;
+  padding: 130px 24px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #202020;
+  color: #fff;
+  text-align: center;
+}
+
+.contact-banner h1 { margin: 0 0 16px; font-size: 2.5rem; }
+.contact-banner p { margin: 0; font-size: 1rem; line-height: 1.7; }
+
+.contact-body {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  background: #fff;
+  color: #222;
+  text-decoration: none;
+  line-height: 1.6;
+}
+
+.contact-link:hover {
+  border-color: #b18c28;
+  background: #fffdf6;
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid #8b6a14;
+  outline-offset: 3px;
+}
+
+.contact-link strong {
+  font-size: 1.125rem;
+}
+
+.contact-address {
+  display: block;
+  color: #555;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+@media (max-width: 768px) {
+  .contact-banner { min-height: 280px; padding: 120px 20px 40px; }
+  .contact-banner h1 { font-size: 2rem; }
+  .contact-banner p { word-break: keep-all; }
+  .contact-body { padding: 36px 20px 48px; }
+  .contact-link { gap: 12px; padding: 20px 14px; }
+  .contact-link strong { font-size: 1rem; }
+  .contact-address { font-size: 0.9375rem; }
+}

@@ -3,6 +3,10 @@ import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import './css/MainPage.css';
 import mainPageLogo from '../assests/images/mainpage_logo.svg';
 import PartnerLogos from './PartnerLogos';
+import { mainContent } from '../data/main';
+import { contactContent } from '../data/contact';
+import { paths } from '../config/navigation';
+import PrefetchLink from './PrefetchLink';
 
 const productVideo = `${process.env.PUBLIC_URL}/assistar-smart-smith.mp4`;
 
@@ -66,7 +70,7 @@ const MainPage: FC = () => {
         />
         <div className="hero-content-wrapper">
           <img src={mainPageLogo} alt="Assistar" className="main-page-logo" />
-          <p className="main-text">피트니스 라이프의 새로운 가치를 만듭니다.</p>
+          <p className="main-text">{mainContent.tagline}</p>
           <div className="hero-video-controls">
             <button type="button" onClick={togglePlayback} aria-label={playing ? '일시정지' : '재생'}>
               {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
@@ -77,18 +81,18 @@ const MainPage: FC = () => {
             </button>
           </div>
           <div className="main-contact-action">
-            <a
-              href="https://assistar.co.kr/contact"
+            <PrefetchLink
+              to={paths.contact}
               className="main-contact-link"
-              aria-label="사전 계약 신청"
+              aria-label={contactContent.heading}
               aria-describedby="main-contract-period main-contract-note"
             >
-              <span>사전 계약 신청</span>
+              <span>{contactContent.heading}</span>
               <span id="main-contract-period" className="main-contact-period">
-                기간 : 2026년 12월 1일부터 2027년 3월 1일
+                {contactContent.applicationPeriod}
               </span>
-            </a>
-            <p id="main-contract-note" className="main-contact-note">※ 계약금 별도 없음</p>
+            </PrefetchLink>
+            <p id="main-contract-note" className="main-contact-note">{contactContent.depositNote}</p>
           </div>
         </div>
       </section>

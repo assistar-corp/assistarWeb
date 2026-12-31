@@ -1,16 +1,12 @@
 import './css/InfiniteImageSlider.css';
 import { CSSProperties, FC } from 'react';
+import type { ImageItem } from '../data/contentTypes';
 
-export interface InfiniteImageSliderItem {
-  src: string;
-  alt: string;
-  title?: string;
-  className?: string;
-}
+export type InfiniteImageSliderItem = ImageItem;
 
 interface InfiniteImageSliderProps {
   title?: string;
-  images: InfiniteImageSliderItem[];
+  images: readonly InfiniteImageSliderItem[];
   className?: string;
   ariaLabel?: string;
   imageWidth?: string;
