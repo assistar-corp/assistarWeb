@@ -1,44 +1,37 @@
-import React, { Suspense, lazy, FC } from 'react';
+import { Suspense, lazy, FC } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import Header from './components/Header';
-import Footer from './components/Footer';
+import SiteLayout from './components/SiteLayout';
+import IntroPage from './components/IntroPage';
 import ImageProtection from './components/ImageProtection';
-
+import { pageLoaders } from './app/pageLoaders';
+import { paths } from './config/navigation';
 import './App.css';
 
-// Dynamically import components for code splitting
-const IntroPage = lazy(() => import('./components/IntroPage'));
-const MainPage = lazy(() => import('./components/MainPage'));
-const IntroducePage = lazy(() => import('./components/IntroducePage'));
-const PathPage = lazy(() => import('./components/PathPage'));
-const CEOPage = lazy(() => import('./components/CEOPage'));
+const HomePage = lazy(pageLoaders[paths.main]);
+const pages = Object.entries(pageLoaders)
+  .filter(([path]) => path !== paths.intro && path !== paths.main)
+  .map(([path, load]) => ({ path, Component: lazy<FC>(load) }));
 
-const App: FC = () => {
-  return (
-    <Router>
-      <AppContent />
-    </Router>
-  );
-};
+const App: FC = () => <Router><AppContent /></Router>;
 
 const AppContent: FC = () => {
-  const location = useLocation();
-  const showHeader = location.pathname !== '/';
+  const { pathname } = useLocation();
+  const isHome = pathname === paths.intro || pathname === paths.main;
 
   return (
     <>
       <ImageProtection />
-      {showHeader && <Header />}
-      <Suspense fallback={<div>Loading...</div>}>
-        <Routes>
-          <Route path="/" element={<IntroPage />} />
-          <Route path="/main" element={<MainPage />} />
-          <Route path="/introduce/overview" element={<IntroducePage />} />
-          <Route path="/introduce/ceo" element={<CEOPage />} />
-          <Route path="/path" element={<PathPage />} />
-        </Routes>
-      </Suspense>
-      <Footer />
+      {isHome ? (
+        <Suspense fallback={<IntroPage loading />}><HomePage /></Suspense>
+      ) : (
+        <SiteLayout>
+          <Suspense fallback={<div>Loading...</div>}>
+            <Routes>
+              {pages.map(({ path, Component }) => <Route key={path} path={path} element={<Component />} />)}
+            </Routes>
+          </Suspense>
+        </SiteLayout>
+      )}
     </>
   );
 };

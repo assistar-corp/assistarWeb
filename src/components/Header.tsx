@@ -1,87 +1,128 @@
-import React, { useState, useRef, useEffect, FC } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import './css/Header.css';
+import { useState, useRef, useEffect, FC } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { navigation, paths } from '../config/navigation';
+import useBodyScrollLock from '../hooks/useBodyScrollLock';
+import PrefetchLink from './PrefetchLink';
 import koreaFlag from '../assests/images/Flag_of_South_Korea.svg.webp';
 import mainHeaderLogo from '../assests/images/Main_Header_logo.svg';
-import { Menu, X } from 'lucide-react';
+import './css/Header.css';
 
 const Header: FC = () => {
-  const location = useLocation();
-  const [isCompanyMenuOpen, setCompanyMenuOpen] = useState<boolean>(false);
-  const [isMobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const { pathname } = useLocation();
+  const [isCompanyMenuOpen, setCompanyMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const handleMouseEnter = (): void => {
-    if (timeoutRef.current) {
+  const clearMenuTimeout = () => {
+    if (timeoutRef.current !== null) {
       clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
     }
+  };
+
+  const closeMenus = () => {
+    clearMenuTimeout();
+    setCompanyMenuOpen(false);
+    setMobileMenuOpen(false);
+  };
+
+  const openCompanyMenu = () => {
+    clearMenuTimeout();
     setCompanyMenuOpen(true);
   };
 
-  const handleMouseLeave = (): void => {
-    timeoutRef.current = setTimeout(() => {
-      setCompanyMenuOpen(false);
-    }, 200);
+  const scheduleCompanyMenuClose = () => {
+    clearMenuTimeout();
+    timeoutRef.current = setTimeout(() => setCompanyMenuOpen(false), 200);
   };
 
-  const toggleMobileMenu = (): void => {
-    setMobileMenuOpen(!isMobileMenuOpen);
-  };
+  useBodyScrollLock(isMobileMenuOpen);
 
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
+    setCompanyMenuOpen(false);
+    setMobileMenuOpen(false);
+    if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
     return () => {
-      document.body.style.overflow = 'auto';
+      if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (timeoutRef.current !== null) clearTimeout(timeoutRef.current);
+      setCompanyMenuOpen(false);
+      setMobileMenuOpen(false);
+      if (isMobileMenuOpen) toggleRef.current?.focus();
+    };
+    const handleResize = () => {
+      if (window.innerWidth > 768) setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', handleEscape);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+      window.removeEventListener('resize', handleResize);
     };
   }, [isMobileMenuOpen]);
 
   return (
     <header className="main-header">
       <div className="header-left">
-        <Link to="/" className="logo-container">
+        <PrefetchLink to={paths.intro} className="header-logo-link" onClick={closeMenus}>
           <img src={mainHeaderLogo} alt="Assistar Logo" className="header-logo" />
-        </Link>
+        </PrefetchLink>
       </div>
-      <nav className={`header-nav ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+      <nav id="main-navigation" aria-label="주 메뉴" className={`header-nav ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
         <ul className="nav-list">
-          <li className="nav-item">
-            <Link to="/main" className={`nav-link ${location.pathname === '/main' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>
-              홈
-            </Link>
-          </li>
-          <li 
-            className="nav-item"
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-          >
-            <Link to="/introduce/overview" className={`nav-link ${location.pathname.startsWith('/introduce') ? 'active' : ''}`}>
-              회사
-            </Link>
-            {isCompanyMenuOpen && (
-              <ul 
-                className="dropdown-menu"
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
+          {navigation.map(item => (
+            <li
+              key={item.path}
+              className="nav-item"
+              onMouseEnter={item.children ? openCompanyMenu : undefined}
+              onMouseLeave={item.children ? scheduleCompanyMenuClose : undefined}
+              onFocus={item.children ? openCompanyMenu : undefined}
+              onBlur={item.children ? event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  clearMenuTimeout();
+                  setCompanyMenuOpen(false);
+                }
+              } : undefined}
+            >
+              <PrefetchLink
+                to={item.path}
+                className={`nav-link ${(item.activePrefix ? pathname.startsWith(item.activePrefix) : pathname === item.path) ? 'active' : ''}`}
+                aria-current={pathname === item.path ? 'page' : undefined}
+                onClick={closeMenus}
               >
-                <li><Link to="/introduce/overview" onClick={() => setMobileMenuOpen(false)}>회사 개요</Link></li>
-                <li><Link to="/introduce/ceo" onClick={() => setMobileMenuOpen(false)}>CEO 인사말</Link></li>
-              </ul>
-            )}
-          </li>
-          <li className="nav-item">
-            <Link to="/path" className={`nav-link ${location.pathname === '/path' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>
-              오시는 길
-            </Link>
-          </li>
+                {item.label}
+              </PrefetchLink>
+              {item.children && (isCompanyMenuOpen || isMobileMenuOpen) && (
+                <ul className="dropdown-menu">
+                  {item.children.map(child => (
+                    <li key={child.path}>
+                      <PrefetchLink to={child.path} onClick={closeMenus}>{child.label}</PrefetchLink>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
         </ul>
       </nav>
       <div className="header-right">
         <img src={koreaFlag} alt="Korean Flag" className="flag-icon" />
-        <button className="mobile-menu-toggle" onClick={toggleMobileMenu}>
+        <button
+          ref={toggleRef}
+          type="button"
+          className="mobile-menu-toggle"
+          aria-label={isMobileMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMobileMenuOpen(open => !open)}
+        >
           {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>

@@ -1,0 +1,48 @@
+.legal-page {
+  background: #fff;
+  color: #282828;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.legal-banner {
+  box-sizing: border-box;
+  padding: 140px 24px 52px;
+  background: #202020;
+  color: #fff;
+  text-align: center;
+}
+
+.legal-banner h1 { margin: 12px 0 16px; font-size: 2.5rem; }
+.legal-banner p { margin: 0; line-height: 1.7; }
+.legal-banner .legal-eyebrow { color: #ddbb52; font-size: .8rem; letter-spacing: .18em; }
+.legal-body { box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 48px 28px 72px; line-height: 1.9; overflow-wrap: anywhere; }
+.legal-body p { margin: 0 0 16px; }
+.legal-introduction { font-size: 1.0625rem; }
+.legal-review { margin: 24px 0 32px; padding: 20px 24px; border-left: 3px solid #b49138; background: #f7f5ef; }
+.legal-review p { margin: 8px 0 0; font-size: .9375rem; }
+.legal-contents { margin-bottom: 48px; padding: 24px; background: #f6f6f6; }
+.legal-contents h2 { margin: 0 0 12px; font-size: 1.125rem; }
+.legal-contents ol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.legal-body a { color: #514014; text-underline-offset: 4px; }
+.legal-body a:hover { color: #222; }
+.legal-body a:focus-visible { outline: 2px solid #8b6a14; outline-offset: 4px; }
+.legal-section { margin: 0 0 40px; scroll-margin-top: 24px; }
+.legal-section h2 { margin: 0 0 16px; font-size: 1.375rem; line-height: 1.6; }
+.legal-details { margin: 20px 0; border-top: 1px solid #dedede; }
+.legal-details > div { display: grid; grid-template-columns: 155px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid #dedede; }
+.legal-details dt { font-weight: 600; }
+.legal-details dd { margin: 0; }
+.legal-body code { font-size: .875em; }
+.legal-related { display: flex; flex-wrap: wrap; gap: 16px 32px; border-top: 1px solid #dedede; padding-top: 24px; }
+
+@media (max-width: 768px) {
+  .legal-banner { padding: 124px 20px 36px; }
+  .legal-banner h1 { font-size: 2rem; }
+  .legal-banner p { font-size: .875rem; }
+  .legal-body { padding: 32px 20px 48px; font-size: .9375rem; }
+  .legal-review, .legal-contents { padding: 18px; }
+  .legal-contents ol { grid-template-columns: 1fr; }
+  .legal-section h2 { font-size: 1.1875rem; }
+  .legal-details > div { grid-template-columns: 1fr; gap: 4px; }
+}
