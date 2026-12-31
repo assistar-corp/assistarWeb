@@ -9,7 +9,7 @@ test.each([
   ['/introduce/overview', 'Beyond Limits'],
   ['/introduce/ceo', '주식회사 어시스타 대표이사 이 주 영'],
   ['/path', '주식회사 어시스타 본사 및 R&D 센터'],
-  ['/contact', '연락처를 남겨주세요'],
+  ['/contact', '인스타그램 DM 보내기'],
 ])('renders the page at %s with working legal destinations', async (path, content) => {
   window.history.replaceState({}, '', path);
   render(<App />);
@@ -52,11 +52,17 @@ test('footer links open both legal documents and retain the confirmed privacy fa
   expect(screen.getByText('홈페이지 사전 계약 신청 시 계약금을 별도로 받지 않습니다.')).toBeInTheDocument();
 });
 
-test('the form links applicants to the processing notice before submission', async () => {
+test('the contact page offers email and Instagram without collecting personal information', async () => {
   window.history.replaceState({}, '', '/contact');
   render(<App />);
-  const form = within(await screen.findByRole('form', { name: '연락처를 남겨주세요' }));
-  expect(form.getByRole('link', { name: '개인정보처리방침' })).toHaveAttribute('href', '/privacy');
+  const page = within(await screen.findByRole('main'));
+  expect(page.getByRole('link', { name: '이메일 문의 assistarsales@gmail.com' }))
+    .toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
+  expect(page.getByRole('link', { name: '인스타그램 DM 보내기 @assistar.co.kr' }))
+    .toHaveAttribute('href', 'https://www.instagram.com/assistar.co.kr/');
+  expect(page.queryByRole('textbox')).not.toBeInTheDocument();
+  expect(page.queryByRole('form')).not.toBeInTheDocument();
+  expect(page.queryByRole('button')).not.toBeInTheDocument();
 });
 
 test('preserves all seven certification images and captions', async () => {
@@ -84,12 +90,12 @@ test('shows each partner once to assistive technology', async () => {
   expect(screen.getAllByRole('img', { name: /Partner \d/ })).toHaveLength(8);
 });
 
-test('the main inquiry button navigates to the real contact form', async () => {
+test('the main inquiry button navigates to the contact page', async () => {
   window.history.replaceState({}, '', '/main');
   render(<App />);
   const link = await screen.findByRole('link', { name: '사전 계약 신청' });
   fireEvent.click(link);
-  expect(await screen.findByRole('form', { name: '연락처를 남겨주세요' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: '사전 계약 신청' })).toBeInTheDocument();
   expect(window.location.pathname).toBe('/contact');
-  expect(screen.getByRole('link', { name: 'assistarsales@gmail.com' })).toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
+  expect(screen.getByRole('link', { name: /assistarsales@gmail.com/ })).toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
 });

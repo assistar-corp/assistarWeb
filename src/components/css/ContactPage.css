@@ -18,67 +18,57 @@
 
 .contact-banner h1 { margin: 0 0 16px; font-size: 2.5rem; }
 .contact-banner p { margin: 0; font-size: 1rem; line-height: 1.7; }
-.contact-body { padding: 56px 24px 72px; }
-.contact-card { box-sizing: border-box; max-width: 640px; margin: 0 auto; }
-.contact-card h2 { margin: 0 0 12px; font-size: 1.75rem; color: #222; }
-.contact-description { margin: 0 0 12px; font-size: 1rem; line-height: 1.8; }
-.contact-hint { margin: 0 0 32px; font-size: 0.9375rem; line-height: 1.7; color: #555; }
-.contact-privacy { margin: 0 0 24px; color: #555; font-size: .875rem; line-height: 1.8; }
-.contact-privacy a { color: #514014; text-underline-offset: 3px; }
-.contact-privacy a:focus-visible { outline: 2px solid #8b6a14; outline-offset: 3px; }
-.contact-fields { min-width: 0; border: 0; margin: 0; padding: 0; }
-.contact-field { margin-bottom: 24px; }
-.contact-field label { display: block; margin-bottom: 10px; font-size: 1rem; font-weight: 600; }
-.contact-required { font-size: 0.875rem; font-weight: 400; color: #555; }
-.contact-field input {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
-  border: 1px solid #c7c7c7;
+
+.contact-body {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+}
+
+.contact-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #ddd;
   border-radius: 2px;
   background: #fff;
   color: #222;
-  font: inherit;
-  font-size: 1rem;
-  user-select: text;
-  -webkit-user-select: text;
+  text-decoration: none;
+  line-height: 1.6;
 }
-.contact-field input::placeholder { color: #777; }
-.contact-field input[aria-invalid="true"] { border-color: #a62c24; }
-.contact-field-error { margin: 8px 0 0; color: #a62c24; font-size: 0.875rem; line-height: 1.6; }
-.contact-submit {
-  width: 100%;
-  min-height: 52px;
-  padding: 12px 24px;
-  border: 1px solid #222;
-  border-radius: 2px;
-  background: #222;
-  color: #fff;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
+
+.contact-link:hover {
+  border-color: #b18c28;
+  background: #fffdf6;
 }
-.contact-submit:hover { background: #383838; }
-.contact-fields:disabled { opacity: 0.65; }
-.contact-fields:disabled .contact-submit { cursor: wait; }
-.contact-field input:focus-visible, .contact-submit:focus-visible, .contact-email a:focus-visible {
+
+.contact-link:focus-visible {
   outline: 2px solid #8b6a14;
   outline-offset: 3px;
 }
-.contact-feedback { margin-top: 20px; padding: 16px; border: 1px solid #b9b9b9; background: #fff; font-size: 1rem; line-height: 1.7; }
-.contact-feedback-error { border-color: #a62c24; }
-.contact-feedback-success { border-color: #666; }
-.contact-email { margin: 28px 0 0; color: #555; font-size: 0.9375rem; line-height: 1.8; }
-.contact-email a { margin-left: 8px; color: #333; overflow-wrap: anywhere; }
-.contact-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.contact-link strong {
+  font-size: 1.125rem;
+}
+
+.contact-address {
+  display: block;
+  color: #555;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
 
 @media (max-width: 768px) {
   .contact-banner { min-height: 280px; padding: 120px 20px 40px; }
   .contact-banner h1 { font-size: 2rem; }
+  .contact-banner p { word-break: keep-all; }
   .contact-body { padding: 36px 20px 48px; }
-  .contact-card h2 { font-size: 1.5rem; }
-  .contact-email a { display: block; margin-left: 0; }
+  .contact-link { gap: 12px; padding: 20px 14px; }
+  .contact-link strong { font-size: 1rem; }
+  .contact-address { font-size: 0.9375rem; }
 }
