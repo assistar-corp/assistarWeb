@@ -1,9 +1,9 @@
 {
   "files": {
     "main.css": "/static/css/main.f8ba669e.css",
-    "main.js": "/static/js/main.dfef7739.js",
-    "static/css/334.5decf985.chunk.css": "/static/css/334.5decf985.chunk.css",
-    "static/js/334.92d029b1.chunk.js": "/static/js/334.92d029b1.chunk.js",
+    "main.js": "/static/js/main.cb6f1c95.js",
+    "static/css/334.5207a322.chunk.css": "/static/css/334.5207a322.chunk.css",
+    "static/js/334.c7b6a20a.chunk.js": "/static/js/334.c7b6a20a.chunk.js",
     "static/css/377.859109b9.chunk.css": "/static/css/377.859109b9.chunk.css",
     "static/js/377.2181dce1.chunk.js": "/static/js/377.2181dce1.chunk.js",
     "static/css/519.e0a302ef.chunk.css": "/static/css/519.e0a302ef.chunk.css",
@@ -29,6 +29,7 @@
     "static/media/logo_3.webp": "/static/media/logo_3.57940c7d5f8b6f329b73.webp",
     "static/media/intro_logo.svg": "/static/media/intro_logo.fb7e0cb13e25da9a9c83b1912d2f05cf.svg",
     "static/media/Main_Header_logo.svg": "/static/media/Main_Header_logo.c65abf1c7e07bb9364bbcd1dabc58f53.svg",
+    "static/media/mainpage_logo.svg": "/static/media/mainpage_logo.d7d8cbd961b8b04cb9d5934d85b1c9a2.svg",
     "static/media/introduce_logo.svg": "/static/media/introduce_logo.4b4133d66e2a16591d61c5c7f40fb202.svg",
     "static/media/Flag_of_South_Korea.svg.webp": "/static/media/Flag_of_South_Korea.svg.71397ad46a100dd7070c.webp",
     "static/media/logo_7.jpg": "/static/media/logo_7.27f68dd8ec37d43e9174.jpg",
@@ -37,12 +38,11 @@
     "static/media/logo_6.svg": "/static/media/logo_6.1295ce1bf66f8fe2c757eb1fbdf00a7a.svg",
     "static/media/logo_1.svg": "/static/media/logo_1.39ffec46e97e87d569d2a740650e0a19.svg",
     "static/media/logo_4.svg": "/static/media/logo_4.f860f5dd6ae3b6280890f69a6a9e5032.svg",
-    "static/media/mainpage_logo.svg": "/static/media/mainpage_logo.02f81518d887598f04d6d634eacb227a.svg",
     "index.html": "/index.html",
     "main.f8ba669e.css.map": "/static/css/main.f8ba669e.css.map",
-    "main.dfef7739.js.map": "/static/js/main.dfef7739.js.map",
-    "334.5decf985.chunk.css.map": "/static/css/334.5decf985.chunk.css.map",
-    "334.92d029b1.chunk.js.map": "/static/js/334.92d029b1.chunk.js.map",
+    "main.cb6f1c95.js.map": "/static/js/main.cb6f1c95.js.map",
+    "334.5207a322.chunk.css.map": "/static/css/334.5207a322.chunk.css.map",
+    "334.c7b6a20a.chunk.js.map": "/static/js/334.c7b6a20a.chunk.js.map",
     "377.859109b9.chunk.css.map": "/static/css/377.859109b9.chunk.css.map",
     "377.2181dce1.chunk.js.map": "/static/js/377.2181dce1.chunk.js.map",
     "519.e0a302ef.chunk.css.map": "/static/css/519.e0a302ef.chunk.css.map",
@@ -56,6 +56,6 @@
   },
   "entrypoints": [
     "static/css/main.f8ba669e.css",
-    "static/js/main.dfef7739.js"
+    "static/js/main.cb6f1c95.js"
   ]
 }
