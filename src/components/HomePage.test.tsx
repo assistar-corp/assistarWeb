@@ -40,8 +40,8 @@ test('keeps the rendered main page behind an inert intro until images and minimu
   (prepareHomeImages as jest.Mock).mockReturnValue({ ready: Promise.resolve(), dispose });
   renderHome();
   await act(async () => {});
-  expect(screen.getByText('피트니스 라이프의 새로운 가치를 만듭니다.')).toBeInTheDocument();
-  const mainElement = screen.getByText('피트니스 라이프의 새로운 가치를 만듭니다.').closest('.main-page-container');
+  const tagline = '운동은 더 강하게. 위험은 더 낮게 기록은 더 정확하게.';
+  const mainElement = screen.getByText(tagline).closest('.main-page-container');
   expect(screen.getByRole('navigation', { hidden: true }).closest('[inert]')).toBeInTheDocument();
   expect(document.body.style.overflow).toBe('hidden');
   act(() => jest.advanceTimersByTime(introSettings.minimumDisplayMs - 1));
@@ -52,7 +52,7 @@ test('keeps the rendered main page behind an inert intro until images and minimu
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: '주 메뉴' }).closest('[inert]')).toBeNull();
   expect(screen.getByLabelText('현재 경로')).toHaveTextContent('/main');
-  expect(screen.getByText('피트니스 라이프의 새로운 가치를 만듭니다.').closest('.main-page-container')).toBe(mainElement);
+  expect(screen.getByText(tagline).closest('.main-page-container')).toBe(mainElement);
   expect(sessionStorage.getItem(introSettings.sessionKey)).toBe('seen');
   expect(document.body.style.overflow).toBe('');
 });

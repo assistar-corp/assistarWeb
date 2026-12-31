@@ -52,12 +52,13 @@
 }
 
 .main-page-logo {
-  width: min(250px, 90%);
+  width: min(360px, 90%);
   height: auto;
 }
 
 .main-text {
-  margin: -2.4em 0 1.25em;
+  margin: 1.25em 0;
+  white-space: pre-line;
   font-size: clamp(16px, 1.55vw, 24px);
   word-break: keep-all;
   text-shadow: 0 2px 8px #000;
