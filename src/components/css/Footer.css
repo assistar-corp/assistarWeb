@@ -115,6 +115,7 @@
 
 .footer-bottom-right {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   font-size: 0.875rem;
 }
@@ -128,6 +129,13 @@
 .footer-bottom-right a:hover {
   color: #000;
 }
+
+.footer-bottom-right a:focus-visible {
+  outline: 2px solid #8b6a14;
+  outline-offset: 4px;
+}
+
+.footer-bottom-right a[href="/privacy"] { font-weight: 600; }
 
 /* Mobile Styles */
 @media (max-width: 768px) {
@@ -154,10 +162,9 @@
   }
 
   .footer-bottom-right {
-    display: none;
+    align-self: flex-start;
+    gap: 1rem;
+    padding: 8px 0;
   }
 
-  .mobile-break {
-    display: block;
-  }
 }

@@ -34,6 +34,50 @@
   align-items: center;
 }
 
+.main-contact-action {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.main-contact-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #ddbb52;
+  border-radius: 2px;
+  background: #ddbb52;
+  color: #181818;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  text-align: center;
+}
+
+.main-contact-period { font-size: 0.875rem; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+.main-hero-section .main-contact-note {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #fff;
+  text-align: center;
+  filter: drop-shadow(1px 1px 3px rgba(0, 0, 0, 0.8));
+}
+.main-contact-link:hover { background: #e9cb6a; }
+.main-contact-link:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
 .main-page-logo {
   width: 250px;
   height: auto;
@@ -63,13 +107,6 @@
   height: 100%;
   background-color: rgba(0, 0, 0, 0.3); /* 어두운 오버레이 */
   z-index: 0; /* 배경 이미지와 콘텐츠 사이 */
-}
-
-/* 다른 메인 콘텐츠는 헤더 아래로 자연스럽게 배치됩니다. */
-main {
-  flex-grow: 1; /* 남은 공간을 모두 차지하도록 설정 */
-  /* 헤더와 배경 섹션이 스크롤될 때 메인 콘텐츠는 그 아래에 고정될 수도 있습니다. */
-  /* 또는 모든 요소가 함께 스크롤되도록 할 수도 있습니다. */
 }
 
 /* Mobile Styles */
@@ -104,4 +141,14 @@ main {
     transform: scale(0.5); /* 크기 조정 */
     margin-right: -100px; /* 오른쪽 여백 조정 */
   }
+
+  .main-contact-action {
+    margin-top: 16px;
+    width: min(200px, 48vw);
+    max-width: none;
+    transform: scale(2);
+    transform-origin: top center;
+  }
+
+  .main-contact-link { width: 100%; padding: 12px; }
 }

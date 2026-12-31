@@ -1,8 +1,95 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+beforeEach(() => { jest.spyOn(window, 'scrollTo').mockImplementation(() => {}); });
+afterEach(() => { jest.restoreAllMocks(); });
+
+test.each([
+  ['/main', '피트니스 라이프의 새로운 가치를 만듭니다.'],
+  ['/introduce/overview', 'Beyond Limits'],
+  ['/introduce/ceo', '주식회사 어시스타 대표이사 이 주 영'],
+  ['/path', '주식회사 어시스타 본사 및 R&D 센터'],
+  ['/contact', '연락처를 남겨주세요'],
+])('renders the page at %s with working legal destinations', async (path, content) => {
+  window.history.replaceState({}, '', path);
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(await screen.findByText(content)).toBeInTheDocument();
+  const footer = within(screen.getByRole('contentinfo'));
+  expect(footer.getByRole('link', { name: '이용약관' })).toHaveAttribute('href', '/terms');
+  expect(footer.getByRole('link', { name: '개인정보처리방침' })).toHaveAttribute('href', '/privacy');
+  expect(screen.getByRole('navigation', { name: '주 메뉴' })).toBeInTheDocument();
+});
+
+test.each([
+  ['/privacy', '개인정보처리방침'],
+  ['/terms', '이용약관'],
+])('opens %s directly with a title and review status', async (path, title) => {
+  window.history.replaceState({}, '', path);
+  render(<App />);
+  expect(await screen.findByRole('heading', { name: title, level: 1 })).toBeInTheDocument();
+  expect(screen.getByText('검토본 · 시행일 미정')).toBeInTheDocument();
+  expect(document.title).toBe(`${title} | 어시스타`);
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+});
+
+test('footer links open both legal documents and retain the confirmed privacy facts', async () => {
+  window.history.replaceState({}, '', '/main');
+  render(<App />);
+  fireEvent.click(within(await screen.findByRole('contentinfo')).getByRole('link', { name: '개인정보처리방침' }));
+  const article = within(await screen.findByRole('article', { name: '개인정보처리방침' }));
+  expect(window.location.pathname).toBe('/privacy');
+  expect(article.getByText('이주영 대표이사')).toBeInTheDocument();
+  expect(article.getByText(/상담·신청 처리 완료 후 바로 삭제합니다/)).toBeInTheDocument();
+  expect(article.getByText(/외부 전송 서비스 FormSubmit은 자체 제출 자료를 30일간 보관/)).toBeInTheDocument();
+  expect(article.getByRole('link', { name: 'assistarsales@gmail.com' })).toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
+  const contents = within(screen.getByRole('navigation', { name: '개인정보처리방침 목차' }));
+  expect(contents.getByRole('link', { name: '8. 개인정보 보호책임자 및 문의' })).toHaveAttribute('href', '#officer');
+  expect(document.getElementById('officer')).toContainElement(article.getByRole('heading', { name: '8. 개인정보 보호책임자 및 문의' }));
+  fireEvent.click(within(screen.getByRole('contentinfo')).getByRole('link', { name: '이용약관' }));
+  expect(await screen.findByRole('heading', { name: '이용약관', level: 1 })).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/terms');
+  expect(screen.getByText(/신청서 제출이나 전송 요청 접수 안내만으로 제품 구매 계약이 체결/)).toBeInTheDocument();
+  expect(screen.getByText('홈페이지 사전 계약 신청 시 계약금을 별도로 받지 않습니다.')).toBeInTheDocument();
+});
+
+test('the form links applicants to the processing notice before submission', async () => {
+  window.history.replaceState({}, '', '/contact');
+  render(<App />);
+  const form = within(await screen.findByRole('form', { name: '연락처를 남겨주세요' }));
+  expect(form.getByRole('link', { name: '개인정보처리방침' })).toHaveAttribute('href', '/privacy');
+});
+
+test('preserves all seven certification images and captions', async () => {
+  window.history.replaceState({}, '', '/introduce/overview');
+  render(<App />);
+  expect(await screen.findByText('인증 및 수상')).toBeInTheDocument();
+  expect(screen.getAllByRole('img', { name: /어시스타 인증서/ })).toHaveLength(7);
+  expect(screen.getAllByText('공장등록증')).toHaveLength(2);
+});
+
+test('keeps the two existing map queries and dimensions', async () => {
+  window.history.replaceState({}, '', '/path');
+  render(<App />);
+  const headquarters = await screen.findByTitle('Headquarter Location');
+  const branch = screen.getByTitle('Cheongna Branch Location');
+  expect(headquarters).toHaveAttribute('height', '450');
+  expect(decodeURI(headquarters.getAttribute('src')!)).toContain('인천광역시 미추홀구 인하로 100, 인하드림센터 1관 605호');
+  expect(decodeURI(branch.getAttribute('src')!)).toContain('인천광역시 서구 봉수대로 806, 인천 아시아드 주경기장 (스포츠 창업 지원실)');
+});
+
+test('shows each partner once to assistive technology', async () => {
+  window.history.replaceState({}, '', '/main');
+  render(<App />);
+  await screen.findByText('파트너');
+  expect(screen.getAllByRole('img', { name: /Partner \d/ })).toHaveLength(8);
+});
+
+test('the main inquiry button navigates to the real contact form', async () => {
+  window.history.replaceState({}, '', '/main');
+  render(<App />);
+  const link = await screen.findByRole('link', { name: '사전 계약 신청' });
+  fireEvent.click(link);
+  expect(await screen.findByRole('form', { name: '연락처를 남겨주세요' })).toBeInTheDocument();
+  expect(window.location.pathname).toBe('/contact');
+  expect(screen.getByRole('link', { name: 'assistarsales@gmail.com' })).toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
 });

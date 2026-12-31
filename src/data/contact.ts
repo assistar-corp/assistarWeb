@@ -1,0 +1,17 @@
+export const contactContent = {
+  recipient: 'assistarsales@gmail.com',
+  heading: '사전 계약 신청',
+  applicationPeriod: '기간 : 2026년 12월 1일부터 2027년 3월 1일',
+  depositNote: '※ 계약금 별도 없음',
+  description: '어시스타 사전 계약 신청을 접수합니다.',
+  formHeading: '연락처를 남겨주세요',
+  formDescription: '담당자가 남겨주신 연락처로 사전 계약 신청 절차를 안내해 드립니다.',
+  contactHint: '전화번호와 이메일 중 하나 이상을 입력해 주세요.',
+  submitLabel: '제출',
+  submittingLabel: '전송 중…',
+  successMessage: '사전 계약 신청의 전송 요청이 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.',
+  errorMessage: '전송 요청을 완료하지 못했습니다. 입력 내용을 확인하고 다시 시도하거나 아래 이메일로 문의해 주세요.',
+  timeoutMessage: '전송 결과를 확인하지 못했습니다. 잠시 후 다시 시도하거나 아래 이메일로 문의해 주세요.',
+  activationMessage: '현재 온라인 신청 접수를 준비 중입니다. 아래 담당자 이메일로 문의해 주세요.',
+  emailSubject: '[어시스타] 사전 계약 신청',
+};

@@ -1,57 +1,34 @@
+import { CSSProperties, FC } from 'react';
+import { partnerContent } from '../data/partners';
 import './css/PartnerLogos.css';
-import { FC } from 'react';
 
-import logo1 from '../assests/images/etc/logo_1.svg';
-import logo2 from '../assests/images/etc/logo_2.webp';
-import logo3 from '../assests/images/etc/logo_3.webp';
-import logo4 from '../assests/images/etc/logo_4.svg';
-import logo5 from '../assests/images/etc/logo_5.svg';
-import logo6 from '../assests/images/etc/logo_6.svg';
-import logo7 from '../assests/images/etc/logo_7.jpg';
-import logo8 from '../assests/images/etc/logo_8.png';
-
-interface Logo {
-  src: string;
-  alt: string;
-  id: string;
-}
-
-const logos: Logo[] = [
-  { src: logo1, alt: 'Partner 1', id: 'logo-1' },
-  { src: logo2, alt: 'Partner 2', id: 'logo-2' },
-  { src: logo3, alt: 'Partner 3', id: 'logo-3' },
-  { src: logo4, alt: 'Partner 4', id: 'logo-4' },
-  { src: logo5, alt: 'Partner 5', id: 'logo-5' },
-  { src: logo6, alt: 'Partner 6', id: 'logo-6' },
-  { src: logo7, alt: 'Partner 7', id: 'logo-7' },
-  { src: logo8, alt: 'Partner 8', id: 'logo-8' },
-];
+type PartnerStyle = CSSProperties & {
+  '--num-logos'?: number;
+  '--partner-scale'?: number;
+  '--partner-mobile-scale'?: number;
+};
 
 const PartnerLogos: FC = () => {
+  const renderLogos = (duplicate: boolean) => (
+    <div className="logos-slide" aria-hidden={duplicate || undefined}>
+      {partnerContent.logos.map(logo => (
+        <div
+          key={logo.id}
+          className={`partner-logo-item ${logo.id}`}
+          style={{ '--partner-scale': logo.scale, '--partner-mobile-scale': logo.mobileScale } as PartnerStyle}
+        >
+          <img src={logo.src} alt={duplicate ? '' : logo.alt} className="partner-logo" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  );
+
   return (
-    <div className="partner-logos-container">
-      <h2 className="partner-logos-title">파트너</h2>
-      
+    <div className="partner-logos-container" style={{ '--num-logos': partnerContent.logos.length } as PartnerStyle}>
+      <h2 className="partner-logos-title">{partnerContent.title}</h2>
       <div className="logos-marquee">
-        
-        {/* 1. 원본 로고 목록 (logos-slide) */}
-        <div className="logos-slide">
-            {logos.map((logo, index) => (
-                <div key={`original-${index}`} className={`logo-container ${logo.id}`}>
-                    <img src={logo.src} alt={logo.alt} className="partner-logo" loading="lazy" />
-                </div>
-            ))}
-        </div>
-        
-        {/* 2. 복제 로고 목록 */}
-        <div className="logos-slide">
-            {logos.map((logo, index) => (
-                <div key={`duplicate-${index}`} className={`logo-container ${logo.id}`}>
-                    <img src={logo.src} alt={logo.alt} className="partner-logo" loading="lazy" />
-                </div>
-            ))}
-        </div>
-        
+        {renderLogos(false)}
+        {renderLogos(true)}
       </div>
     </div>
   );
