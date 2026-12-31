@@ -24,7 +24,7 @@ export default function ContactPage() {
         <a className="contact-link" href={`https://www.instagram.com/${instagram}/`}>
           <Instagram aria-hidden="true" />
           <span>
-            <strong>인스타그램 DM 보내기</strong>
+            <strong>인스타그램 프로필에서 DM 보내기</strong>
             <span className="contact-address">@{instagram}</span>
           </span>
           <ArrowUpRight aria-hidden="true" />

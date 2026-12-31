@@ -9,7 +9,7 @@ test.each([
   ['/introduce/overview', 'Beyond Limits'],
   ['/introduce/ceo', '주식회사 어시스타 대표이사 이 주 영'],
   ['/path', '주식회사 어시스타 본사 및 R&D 센터'],
-  ['/contact', '인스타그램 DM 보내기'],
+  ['/contact', '인스타그램 프로필에서 DM 보내기'],
 ])('renders the page at %s with working legal destinations', async (path, content) => {
   window.history.replaceState({}, '', path);
   render(<App />);
@@ -36,11 +36,13 @@ test('footer links open both legal documents and retain the confirmed privacy fa
   window.history.replaceState({}, '', '/main');
   render(<App />);
   fireEvent.click(within(await screen.findByRole('contentinfo')).getByRole('link', { name: '개인정보처리방침' }));
-  const article = within(await screen.findByRole('article', { name: '개인정보처리방침' }));
+  const privacy = await screen.findByRole('article', { name: '개인정보처리방침' });
+  const article = within(privacy);
   expect(window.location.pathname).toBe('/privacy');
   expect(article.getByText('이주영 대표이사')).toBeInTheDocument();
   expect(article.getByText(/상담·신청 처리 완료 후 바로 삭제합니다/)).toBeInTheDocument();
-  expect(article.getByText(/외부 전송 서비스 FormSubmit은 자체 제출 자료를 30일간 보관/)).toBeInTheDocument();
+  expect(article.getByText(/이메일, 인스타그램 DM 또는 전화 상담/)).toBeInTheDocument();
+  expect(privacy).not.toHaveTextContent(/FormSubmit|신청서 제출/);
   expect(article.getByRole('link', { name: 'assistarsales@gmail.com' })).toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
   const contents = within(screen.getByRole('navigation', { name: '개인정보처리방침 목차' }));
   expect(contents.getByRole('link', { name: '8. 개인정보 보호책임자 및 문의' })).toHaveAttribute('href', '#officer');
@@ -48,7 +50,8 @@ test('footer links open both legal documents and retain the confirmed privacy fa
   fireEvent.click(within(screen.getByRole('contentinfo')).getByRole('link', { name: '이용약관' }));
   expect(await screen.findByRole('heading', { name: '이용약관', level: 1 })).toBeInTheDocument();
   expect(window.location.pathname).toBe('/terms');
-  expect(screen.getByText(/신청서 제출이나 전송 요청 접수 안내만으로 제품 구매 계약이 체결/)).toBeInTheDocument();
+  expect(screen.getByText(/이메일이나 인스타그램 DM을 보내는 것만으로 제품 구매 계약이 체결/)).toBeInTheDocument();
+  expect(screen.getByRole('article', { name: '이용약관' })).not.toHaveTextContent(/신청서 제출|전송 화면/);
   expect(screen.getByText('홈페이지 사전 계약 신청 시 계약금을 별도로 받지 않습니다.')).toBeInTheDocument();
 });
 
@@ -58,7 +61,7 @@ test('the contact page offers email and Instagram without collecting personal in
   const page = within(await screen.findByRole('main'));
   expect(page.getByRole('link', { name: '이메일 문의 assistarsales@gmail.com' }))
     .toHaveAttribute('href', 'mailto:assistarsales@gmail.com');
-  expect(page.getByRole('link', { name: '인스타그램 DM 보내기 @assistar.co.kr' }))
+  expect(page.getByRole('link', { name: '인스타그램 프로필에서 DM 보내기 @assistar.co.kr' }))
     .toHaveAttribute('href', 'https://www.instagram.com/assistar.co.kr/');
   expect(page.queryByRole('textbox')).not.toBeInTheDocument();
   expect(page.queryByRole('form')).not.toBeInTheDocument();
