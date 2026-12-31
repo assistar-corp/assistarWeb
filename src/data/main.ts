@@ -1,3 +1,3 @@
 export const mainContent = {
-  tagline: '피트니스 라이프의 새로운 가치를 만듭니다.',
+  tagline: '운동은 더 강하게.\n위험은 더 낮게\n기록은 더 정확하게.',
 };

@@ -5,7 +5,7 @@ beforeEach(() => { jest.spyOn(window, 'scrollTo').mockImplementation(() => {}); 
 afterEach(() => { jest.restoreAllMocks(); });
 
 test.each([
-  ['/main', '피트니스 라이프의 새로운 가치를 만듭니다.'],
+  ['/main', '운동은 더 강하게. 위험은 더 낮게 기록은 더 정확하게.'],
   ['/introduce/overview', 'Beyond Limits'],
   ['/introduce/ceo', '주식회사 어시스타 대표이사 이 주 영'],
   ['/path', '주식회사 어시스타 본사 및 R&D 센터'],
